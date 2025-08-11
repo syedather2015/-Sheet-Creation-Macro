@@ -1,19 +1,29 @@
-# -Sheet-Creation-Macro
-Simple Macro to create multiple sheets reducing manual effort and typos and always follow the order of creation of sheeting as defined.
+# Excel VBA Macros Collection
 
-# Excel VBA Macros
+## Sheet Creation Macro
 
-This macro performs the following actions in order:
+This macro creates and arranges sheets in your workbook with the following steps:
 
-1. Renames the existing sheet named "Sheet1" to "REVIEW DATA".
-2. Adds a new sheet named "ORIGINAL DATA" after "REVIEW DATA".
-3. Adds a new sheet named "RAW DATA AND GFI" after "ORIGINAL DATA".
-4. Adds a new sheet named "RETAILER INFORMATION" after "RAW DATA AND GFI".
-5. Selects cell K23 on the active sheet.
+- Rename the existing sheet named **Sheet1** to **REVIEW DATA**  
+- Add a new sheet named **ORIGINAL DATA** after **REVIEW DATA**  
+- Add a new sheet named **RAW DATA AND GFI** after **ORIGINAL DATA**  
+- Add a new sheet named **RETAILER INFORMATION** after **RAW DATA AND GFI**  
+- Select cell **K23** on the active sheet  
 
-### How to use
+---
 
-1. Open your Excel workbook.
-2. Press `Alt + F11` to open the VBA editor.
-3. Import this macro file (`SheetCreation.bas`) or paste the code into a new module.
-4. Run the macro named `SHEET_CREATION` to create and arrange the sheets.
+## Macro Code
+
+You can copy the entire macro code below and paste it into a new VBA module in your workbook:
+
+```vba
+Sub SHEET_CREATION()
+    Sheets("Sheet1").Name = "REVIEW DATA"
+    Sheets.Add After:=Sheets("REVIEW DATA")
+    ActiveSheet.Name = "ORIGINAL DATA"
+    Sheets.Add After:=Sheets("ORIGINAL DATA")
+    ActiveSheet.Name = "RAW DATA AND GFI"
+    Sheets.Add After:=Sheets("RAW DATA AND GFI")
+    ActiveSheet.Name = "RETAILER INFORMATION"
+    Range("K23").Select
+End Sub
